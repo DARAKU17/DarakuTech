@@ -13,12 +13,6 @@ const disciplines = [
     detail: "Sound · Production · Kaxxy",
     href: "/portfolio/music",
   },
-  {
-    number: "03",
-    name: "Visuals",
-    detail: "Graphic design · Art · Identity",
-    href: "/portfolio/graphics",
-  },
 ];
 
 export default function Home() {
@@ -74,7 +68,7 @@ export default function Home() {
 
           <div className="hero-footnote">
             <span>MECHATRONICS × AI × CREATIVE TECHNOLOGY</span>
-            <span className="hero-index">01 / 03</span>
+            <span className="hero-index">01 / 02</span>
           </div>
         </div>
 

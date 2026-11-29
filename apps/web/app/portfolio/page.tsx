@@ -20,14 +20,6 @@ const worlds = [
     description: "Melodies, vocal experiments, production, and the evolving sound of Kaxxy.",
     tags: "VOCALS / PRODUCTION / SOUND",
   },
-  {
-    id: "graphics",
-    number: "03",
-    title: "Graphics",
-    subtitle: "Give ideas a form.",
-    description: "Visual identities, digital compositions, and design with a point of view.",
-    tags: "IDENTITY / ART / DESIGN",
-  },
 ];
 
 export default function PortfolioPortal() {
@@ -91,14 +83,6 @@ export default function PortfolioPortal() {
                     <path d="M24 91H43L54 58L70 123L86 39L102 140L117 70L130 105L141 91H157" />
                     <circle cx="90" cy="90" r="66" />
                     <circle cx="90" cy="90" r="48" />
-                  </svg>
-                )}
-                {world.id === "graphics" && (
-                  <svg viewBox="0 0 180 180" fill="none">
-                    <rect x="34" y="34" width="80" height="80" rx="3" />
-                    <circle cx="112" cy="104" r="34" />
-                    <path d="M55 145L145 55 M34 128L128 34" />
-                    <path d="M58 58H90V90H58Z" />
                   </svg>
                 )}
               </div>

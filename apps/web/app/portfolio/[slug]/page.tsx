@@ -28,18 +28,6 @@ const pages = {
     ],
     number: "02",
   },
-  graphics: {
-    title: "Graphics",
-    heading: "Make the invisible visible.",
-    intro:
-    "Visual exploration through graphic design, identity, composition, and digital art.",
-    areas: [
-      "Visual identity",
-      "Digital compositions",
-      "Creative direction",
-    ],
-    number: "03",
-  },
 };
 
 type Slug = keyof typeof pages;
