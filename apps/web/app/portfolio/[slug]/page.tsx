@@ -3,6 +3,51 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
+const techProjects = [
+  {
+    name: "Verdant Chain",
+    description: "A blockchain-focused project building decentralized technology solutions.",
+    link: "https://github.com/VerdAnt-Chain",
+    tags: ["Blockchain", "Web3", "Software"],
+  },
+  {
+    name: "Astinel",
+    description: "An AI-powered security solution for the Soroban smart contract ecosystem.",
+    link: "https://github.com/Astinel-Org",
+    tags: ["AI", "Cybersecurity", "Soroban", "Web3"],
+  },
+  {
+    name: "Astro Orbit",
+    description: "A developer platform for building and working with Soroban smart contracts.",
+    link: "https://github.com/Astro-Orbit",
+    tags: ["Developer Tools", "Soroban", "Blockchain", "Web3"],
+  },
+  {
+    name: "Campus Hive",
+    description: "A university social platform connecting students through communities, feeds, messaging, and campus activities.",
+    link: "https://github.com/CampushiveAFIT",
+    tags: ["Full Stack", "Django", "Social Platform", "Web Development"],
+  },
+  {
+    name: "AstroNeural",
+    description: "A computational neuroscience research project exploring dendritic computation, neural dynamics, and plasticity.",
+    link: "https://github.com/DARAKU17/AstroNeural",
+    tags: ["Neuroscience", "AI", "Mathematics", "Python", "Rust"],
+  },
+  {
+    name: "AquaSafe Backend",
+    description: "Backend infrastructure for an aquaculture platform integrating IoT communication and monitoring services.",
+    link: "https://github.com/TechSharksAquaSafe/backend",
+    tags: ["Backend Development", "Python", "IoT", "Mechatronics"],
+  },
+  {
+    name: "Kaizen AI",
+    description: "A locally hosted personal AI assistant integrating language models, speech recognition, and text-to-speech.",
+    link: "https://github.com/DARAKU17/kaizen",
+    tags: ["AI", "Python", "Ollama", "Speech Recognition", "Automation"],
+  },
+];
+
 const pages = {
   tech: {
     title: "Engineering",
@@ -103,9 +148,35 @@ async function PortfolioDetails({
       </div>
     ))}
 
-    <p className="detail-note">
-    Projects and case studies will appear here as this portfolio grows.
-    </p>
+    {slug === "tech" && (
+      <div className="projects-grid">
+      <span className="detail-panel-label">
+      PROJECTS
+      </span>
+      {techProjects.map((project) => (
+      <Link
+      key={project.name}
+      href={project.link}
+      className="project-card"
+      target="_blank"
+      rel="noopener noreferrer"
+      >
+      <h3>{project.name}</h3>
+      <p className="project-description">{project.description}</p>
+      <div className="project-tags">
+      {project.tags.map((tag) => (
+      <span key={tag}>{tag}</span>
+      ))}
+      </div>
+      </Link>
+      ))}
+      </div>
+    )}
+    {slug !== "tech" && (
+      <p className="detail-note">
+      Projects and case studies will appear here as this portfolio grows.
+      </p>
+    )}
     </div>
 
     <Link
