@@ -276,7 +276,7 @@ export const projects: Project[] = [
       "Soroban smart contracts",
     ],
     gallery: [
-      { id: "g1", src: "/placeholder/verdant.svg", alt: "Verdant Chain architecture", caption: "Decentralized stack", placeholder: true },
+      { id: "g1", src: "/verdant-chain.png", alt: "VerdAnt-Chain logo", caption: "Together we cultivate. Together we build.", placeholder: false },
     ],
     github: "https://github.com/VerdAnt-Chain",
     liveDemo: undefined,

@@ -57,12 +57,12 @@ export function ProjectCard({
       </div>
 
       <div className="flex-1">
-        <div className="flex items-start gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <h3 className="mb-1 text-lg font-heading font-semibold tracking-tight text-foreground group-hover:text-lilac transition-colors">
             {project.name}
           </h3>
           {project.collaboration && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-border/60 bg-surface/50 px-2 py-0.5 text-[8px] font-mono text-muted-foreground">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-lilac/50 bg-lilac/15 px-2.5 py-1 text-[10px] font-mono font-medium text-lilac">
               Collaboration · {project.collaboration}
             </span>
           )}

@@ -764,6 +764,24 @@ a {
   font-size: 12px;
 }
 
+.project-overview-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 12px;
+}
+
+.project-overview-header > :last-child {
+  justify-self: end;
+}
+
+.project-overview-header .portal-back {
+  justify-self: center;
+  max-width: min(45vw, 320px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .portal-back span {
   margin-right: 8px;
 }

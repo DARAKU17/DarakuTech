@@ -16,6 +16,7 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { TechnologyTag } from "@/components/portfolio-ui"
 import { ProjectGallery } from "@/components/project-gallery"
+import { ThemeToggle } from "@/components/theme-toggle"
 import { Project, STATUS_LABEL, categoryBySlug } from "@/lib/projects"
 
 interface ProjectOverviewProps {
@@ -36,7 +37,7 @@ export function ProjectOverview({
 
   return (
     <main className="detail-page">
-      <header className="portal-header">
+      <header className="portal-header project-overview-header">
         <Link className="wordmark" href="/">
           <span className="wordmark-symbol">D.</span>
           <span>
@@ -46,6 +47,7 @@ export function ProjectOverview({
         <Link className="portal-back" href={backHref}>
           <span aria-hidden="true">←</span> Back to {category?.name || "Category"}
         </Link>
+        <ThemeToggle />
       </header>
 
       <section className="detail-content project-overview-content">
