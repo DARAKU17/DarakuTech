@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const worlds = [
   {
@@ -38,6 +39,7 @@ export default function PortfolioPortal() {
         <Link className="portal-back" href="/">
           <span aria-hidden="true">←</span> Back to home
         </Link>
+        <ThemeToggle />
       </header>
 
       <section className="portal-main">
