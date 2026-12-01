@@ -2,17 +2,19 @@ import Link from "next/link"
 import { Metadata } from "next"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { Hero } from "@/components/home/hero"
+import { PersonalJourney } from "@/components/home/personal-journey"
 import { FeaturedProjects } from "@/components/home/featured-projects"
 import { ExplorationAreas } from "@/components/home/exploration-areas"
 import { About } from "@/components/home/about"
+import { BeyondEngineering } from "@/components/home/beyond-engineering"
 import { TechnicalArsenal } from "@/components/home/technical-arsenal"
 import { EngineeringPhilosophy } from "@/components/home/engineering-philosophy"
 import { Contact } from "@/components/home/contact"
 
 export const metadata: Metadata = {
-  title: "DarakuTech | Engineering ideas into reality",
+  title: "DarakuTech | Kazahyet Astro Bitrus",
   description:
-    "A mechatronics engineering student, software developer, and AI enthusiast exploring the intersection of intelligent systems, software, and robotics.",
+    "Kazahyet Astro Bitrus — mechatronics engineering student, software developer, AI&ML engineer, and experimental builder exploring intelligent systems, software, and robotics.",
 }
 
 export default function Home() {
@@ -27,6 +29,7 @@ export default function Home() {
         <div className="nav-links">
           <a href="#about">About</a>
           <a href="#disciplines">Disciplines</a>
+          <Link href="/portfolio/music">Music</Link>
           <Link className="nav-cta" href="/portfolio">
             Enter portfolio <span aria-hidden="true">↗</span>
           </Link>
@@ -35,9 +38,11 @@ export default function Home() {
       </nav>
 
       <Hero />
+      <PersonalJourney />
       <FeaturedProjects />
       <ExplorationAreas />
       <About />
+      <BeyondEngineering />
       <TechnicalArsenal />
       <EngineeringPhilosophy />
       <Contact />

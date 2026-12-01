@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { GitBranch, Mail } from "lucide-react"
+import { GitBranch, Mail, X } from "lucide-react"
 import { useReducedMotion } from "@/components/portfolio-ui"
 import { motion } from "motion/react"
 import { SectionWrapper, SectionHead } from "@/components/home/section"
@@ -11,7 +11,8 @@ const LILAC_DARK = "#100c1b"
 
 const SOCIALS = [
   { label: "GitHub", href: "https://github.com/DARAKU17", icon: GitBranch },
-  { label: "Email", href: "mailto:hello@darakutech.dev", icon: Mail },
+  { label: "X", href: "https://x.com/dxrxku", icon: X },
+  { label: "Email", href: "mailto:theintrxvert366@gmail.com", icon: Mail },
 ]
 
 export function Hero() {
@@ -22,13 +23,14 @@ export function Hero() {
       <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         <div className="lg:col-span-6">
           <SectionHead
-            kicker="darakutech · engineering"
-            title="Engineering ideas<span> into reality.</span>"
+            kicker="darakutech · kazahyet astro bitrus"
+            title="Engineer the<span> impossible.</span>"
             description={
-              "I'm a mechatronics engineering student, software developer, and AI " +
-              "enthusiast exploring the intersection of intelligent systems, software, " +
-              "and robotics. I enjoy turning complex ideas into working systems — from " +
-              "software platforms and AI experiments to embedded engineering."
+              "I'm Kazahyet — a mechatronics engineering student, software developer, " +
+              "AI&ML engineer, experimental builder, music artist and producer,  I explore the space " +
+              "where intelligence meets the physical world: software platforms, AI " +
+              "experiments, robotics, digital art, and music. I build things to understand " +
+              "them, and I share what I learn along the way."
             }
             textAlign="left"
           />
@@ -58,8 +60,8 @@ export function Hero() {
               <a
                 key={label}
                 href={href}
-                target={label === "GitHub" ? "_blank" : undefined}
-                rel={label === "GitHub" ? "noopener noreferrer" : undefined}
+                target={label !== "Email" ? "_blank" : undefined}
+                rel={label !== "Email" ? "noopener noreferrer" : undefined}
                 className="flex items-center gap-2 rounded-full border border-border/60 bg-surface/50 px-3 py-1.5 text-[10px] font-mono text-muted-foreground transition-all hover:border-primary/40 hover:text-lilac focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1"
                 aria-label={label}
               >
@@ -83,20 +85,20 @@ export function Hero() {
         className="mt-16 lg:mt-20 border-t border-border/40 pt-8 lg:pt-16 grid grid-cols-2 md:grid-cols-4 gap-6 text-[10px] font-mono text-muted-foreground uppercase tracking-wider"
       >
         <div>
-          <span className="block text-sm text-foreground font-semibold">Mechatronics</span>
-          Engineering student
+          <span className="block text-sm text-foreground font-semibold">Kazahyet Astro Bitrus</span>
+          Mechatronics engineering student
         </div>
         <div>
           <span className="block text-sm text-foreground font-semibold">AI · Software · Robotics</span>
           Intelligent systems
         </div>
         <div>
-          <span className="block text-sm text-foreground font-semibold">Python · Rust · TypeScript · Go</span>
+          <span className="block text-sm text-foreground font-semibold">Python · Rust · Go · TypeScript</span>
           Languages
         </div>
         <div>
-          <span className="block text-sm text-foreground font-semibold">Building</span>
-          Working systems
+          <span className="block text-sm text-foreground font-semibold">Art · Music </span>
+          Beyond engineering
         </div>
       </motion.div>
     </SectionWrapper>

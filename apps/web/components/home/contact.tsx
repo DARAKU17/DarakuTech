@@ -1,7 +1,28 @@
 "use client"
 
-import { GitBranch } from "lucide-react"
+import { GitBranch, Mail, X } from "lucide-react"
 import { SectionWrapper, SectionHead } from "@/components/home/section"
+
+const CONTACTS = [
+  {
+    label: "Email",
+    href: "mailto:theintrxvert366@gmail.com",
+    icon: Mail,
+    text: "theintrxvert366@gmail.com",
+  },
+  {
+    label: "X",
+    href: "https://x.com/dxrxku",
+    icon: X,
+    text: "@dxrxku",
+  },
+  {
+    label: "GitHub",
+    href: "https://github.com/DARAKU17",
+    icon: GitBranch,
+    text: "github.com/DARAKU17",
+  },
+]
 
 export function Contact() {
   return (
@@ -18,21 +39,20 @@ export function Contact() {
         />
 
         <div className="mt-12 flex flex-col sm:flex-row gap-4 justify-center">
-          <a
-            href="https://github.com/DARAKU17"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 rounded-full border border-border/60 bg-surface/60 px-6 py-3 text-sm font-medium text-foreground transition-all hover:border-primary/40 hover:text-lilac focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-            aria-label="GitHub"
-          >
-            <GitBranch className="size-5" /> github.com/DARAKU17
-          </a>
+          {CONTACTS.map(({ label, href, icon: Icon, text }) => (
+            <a
+              key={label}
+              href={href}
+              target={label === "Email" ? undefined : "_blank"}
+              rel={label === "Email" ? undefined : "noopener noreferrer"}
+              className="inline-flex items-center gap-3 rounded-full border border-border/60 bg-surface/60 px-6 py-3 text-sm font-medium text-foreground transition-all hover:border-primary/40 hover:text-lilac focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              aria-label={label}
+            >
+              <Icon className="size-5" />
+              <span>{text}</span>
+            </a>
+          ))}
         </div>
-
-        <p className="mt-10 text-sm text-muted-foreground max-w-lg mx-auto">
-          No public email is listed yet — reach me via GitHub, or I&apos;ll add a direct
-          contact address here soon.
-        </p>
       </div>
     </SectionWrapper>
   )

@@ -65,7 +65,7 @@ const pages = {
     title: "Music",
     heading: "Sound with a pulse.",
     intro:
-    "A space for songs, vocal experiments, production, and the ongoing search for my own sound as Kaxxy.",
+    "A space for songs, vocal experiments, production, and the evolving sound of Kaxxy_naero.",
     areas: [
       "Original music & remixes",
       "Vocal production",
@@ -79,6 +79,23 @@ type Slug = keyof typeof pages;
 
 export function generateStaticParams() {
   return Object.keys(pages).map((slug) => ({ slug }));
+}
+
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  if (slug === "music") {
+    return {
+      title: "Music | DarakuTech — Kaxxy_naero",
+      description:
+        "Discover Kaxxy_naero, the music identity of Kazahyet Astro Bitrus. A curated entry point to releases, vocals, and production.",
+    };
+  }
+  return { title: "Portfolio | DarakuTech" };
 }
 
 export default function PortfolioPage({
@@ -136,17 +153,21 @@ async function PortfolioDetails({
     <p className="detail-intro">{page.intro}</p>
 
     <div className="detail-panel">
-    <span className="detail-panel-label">
-    AREAS OF EXPLORATION
-    </span>
+    {slug === "tech" && (
+      <>
+        <span className="detail-panel-label">
+          AREAS OF EXPLORATION
+        </span>
 
-    {page.areas.map((area, index) => (
-      <div className="detail-area" key={area}>
-      <span>0{index + 1}</span>
-      <span>{area}</span>
-      <span aria-hidden="true">↗</span>
-      </div>
-    ))}
+        {page.areas.map((area, index) => (
+          <div className="detail-area" key={area}>
+            <span>0{index + 1}</span>
+            <span>{area}</span>
+            <span aria-hidden="true">↗</span>
+          </div>
+        ))}
+      </>
+    )}
 
     {slug === "tech" && (
       <div className="projects-grid">
@@ -172,7 +193,43 @@ async function PortfolioDetails({
       ))}
       </div>
     )}
-    {slug !== "tech" && (
+    {slug === "music" && (
+      <div className="music-feature">
+        <div className="music-art" aria-hidden="true">
+          <span className="music-art-orbit music-art-orbit-one" />
+          <span className="music-art-orbit music-art-orbit-two" />
+          <svg viewBox="0 0 320 120" fill="none">
+            <path d="M8 60h34l13-25 20 52 22-72 23 98 21-82 19 55 17-34 17 19h26l15-31 22 43 19-23h36" />
+          </svg>
+          <span className="music-art-name">KAXXY_NAERO</span>
+          <span className="music-art-caption">SOUND IN PROGRESS · LAGOS</span>
+        </div>
+
+        <div className="music-feature-copy">
+          <span className="detail-panel-label">ARTIST / PRODUCER</span>
+          <h2>Kaxxy_naero</h2>
+          <p>
+            Songs, vocal experiments, and production shaped by whatever
+            catches the mind. Each release follows its own feeling, without
+            a fixed genre or formula.
+          </p>
+          <div className="music-feature-links">
+            <a
+              className="button-primary"
+              href="https://kaxxynaero.darakutech.name.ng/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Visit the Kaxxy_naero artist website"
+            >
+              Enter the artist site <span aria-hidden="true">↗</span>
+            </a>
+            <span className="music-note">Original music · Production · Collaborations</span>
+          </div>
+        </div>
+      </div>
+    )}
+
+    {slug !== "tech" && slug !== "music" && (
       <p className="detail-note">
       Projects and case studies will appear here as this portfolio grows.
       </p>

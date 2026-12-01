@@ -10,21 +10,33 @@ interface ThemeToggleProps {
 
 export function ThemeToggle({ className }: ThemeToggleProps) {
   const { resolvedTheme, setTheme } = useTheme()
+  const isDark = resolvedTheme === "dark"
 
   return (
     <button
       type="button"
-      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      onClick={() => setTheme(isDark ? "light" : "dark")}
       className={cn(
-        "inline-flex items-center justify-center rounded-full border border-border/50 px-2.5 text-[10px] font-mono transition-colors hover:border-primary/50 hover:text-lilac focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1",
+        "inline-flex items-center justify-center gap-2 rounded-full border px-3 py-1.5 text-xs font-mono font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1",
+        isDark
+          ? "border-lilac/60 bg-lilac text-[#100c1b] hover:bg-[#d0bfff] hover:border-lilac"
+          : "border-border/60 bg-surface/60 text-foreground hover:border-primary/50 hover:text-primary",
         className,
       )}
-      aria-label="Toggle color theme"
-      title="Toggle color theme"
+      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      title={isDark ? "Switch to light mode" : "Switch to dark mode"}
     >
-      <Sun className="hidden size-3.5 dark:block" aria-hidden="true" />
-      <Moon className="size-3.5 dark:hidden" aria-hidden="true" />
-      <span className="sr-only">Toggle color theme</span>
+      {isDark ? (
+        <>
+          <Sun className="size-4" />
+          <span>Light</span>
+        </>
+      ) : (
+        <>
+          <Moon className="size-4" />
+          <span>Dark</span>
+        </>
+      )}
     </button>
   )
 }

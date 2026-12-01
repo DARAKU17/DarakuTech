@@ -6,12 +6,8 @@ import { projectBySlug } from "@/lib/projects"
 import { SectionWrapper, SectionHead } from "@/components/home/section"
 
 const FEATURED_SLUGS = [
-  "campushive",
-  "nexwad",
   "astroneural",
-  "astinel",
-  "kaizen",
-  "aquasafe-backend",
+  "verdant-chain",
   "studygee",
 ]
 
@@ -26,8 +22,8 @@ export function FeaturedProjects() {
         kicker="portfolio"
         title="Featured<span> projects.</span>"
         description={
-          "A selection of systems I've built — from learning platforms and AI " +
-          "experiments to social and aquaculture infrastructure."
+          "Research, decentralized systems, and tools for learning — three " +
+          "projects that reflect the range of my work."
         }
       />
 
